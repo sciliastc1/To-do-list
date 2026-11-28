@@ -1,0 +1,15 @@
+# Security headers, sent with every response (pages, CSS, JS and error pages)
+
+# Don't let the browser guess a different file type than the one we send
+Header always set X-Content-Type-Options "nosniff"
+
+# Don't allow other sites to show our pages inside a frame (clickjacking)
+Header always set X-Frame-Options "DENY"
+
+# Content Security Policy: only load scripts, styles, images and fonts from our own
+# site (plus Google Fonts for the font).
+# 'unsafe-inline' is still needed for the onclick and style="..." in the templates.
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'"
+
+# Replace Apache's built-in 404 page, which shows server details
+ErrorDocument 404 "Page not found"
