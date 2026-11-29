@@ -35,14 +35,17 @@ $captcha_answer = $_SESSION['captcha'] ?? '';
 unset($_SESSION['captcha']);
 $captcha_typed  = strtoupper(trim($_POST['captcha'] ?? ''));
 
+// Name and email are kept in the session (not the URL) so the form can be filled in again
 if ($captcha_answer === '' || !hash_equals($captcha_answer, $captcha_typed)) {
-    header('Location: create_accout.php?error=captcha&name=' . urlencode($name) . '&email=' . urlencode($email));
+    $_SESSION['register_old'] = ['name' => $name, 'email' => $email];
+    header('Location: create_accout.php?error=captcha');
     exit;
 }
 
-// Password match check (name and email are sent back so the form can keep them)
+// Password match check
 if ($password !== $confirm_password) {
-    header('Location: create_accout.php?error=mismatch&name=' . urlencode($name) . '&email=' . urlencode($email));
+    $_SESSION['register_old'] = ['name' => $name, 'email' => $email];
+    header('Location: create_accout.php?error=mismatch');
     exit;
 }
 
@@ -55,7 +58,8 @@ $stmt->store_result();
 if ($stmt->num_rows > 0) {
     $stmt->close();
     $conn->close();
-    header('Location: create_accout.php?error=taken&email=' . urlencode($email));
+    $_SESSION['register_old'] = ['name' => $name, 'email' => $email];
+    header('Location: create_accout.php?error=taken');
     exit;
 }
 $stmt->close();
