@@ -9,6 +9,12 @@ session_start();
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/task_worker.php';
 
+// Only handle POST requests, so a link or image can't delete a task
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: index.php');
+    exit;
+}
+
 // Only logged in users can delete tasks
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');
