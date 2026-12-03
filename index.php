@@ -5,11 +5,6 @@
 
     session_start();
 
-    // Show all errors while developing (turn this off on a real server)
-    ini_set('display_errors', '1');
-    ini_set('display_startup_errors', '1');
-    error_reporting(E_ALL);
-
     // Redirect to login if not logged in
     if (!isset($_SESSION['user_id'])) {
         header('Location: login.php');

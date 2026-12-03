@@ -4,10 +4,6 @@ declare(strict_types=1);
 // Handles the create account form: checks the input, saves the new user
 // and logs them in. On a mistake the user is sent back to the form with ?error=...
 
-// TEMPORARY: show errors in browser to debug 500 — remove before going live
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
-
 session_start();
 
 require_once __DIR__ . '/db.php';
