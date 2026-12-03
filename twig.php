@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 // Composers autoloader makes the Twig classes available
 require_once __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/csrf.php';
 
 // Renders templates/<template> and prints it.
 function render(string $template, array $vars = []): void {
@@ -16,6 +17,8 @@ function render(string $template, array $vars = []): void {
         $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/templates');
         // The environment does the rendering (and escapes HTML automatically)
         $twig   = new \Twig\Environment($loader);
+        // Every template can use {{ csrf_token }} in its forms
+        $twig->addGlobal('csrf_token', csrf_token());
     }
     echo $twig->render($template, $vars);
 }

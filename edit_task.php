@@ -36,7 +36,10 @@ if ($task === null) {
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $title       = trim($_POST['title']       ?? '');
+    // The form must come from our own page (csrf.php is loaded by twig.php)
+    csrf_check();
+
+    $title      = trim($_POST['title']       ?? '');
     $description = trim($_POST['description'] ?? '');
     $due_date    = $_POST['due_date']          ?? '';
 

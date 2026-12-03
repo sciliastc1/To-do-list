@@ -18,6 +18,12 @@ document.getElementById('add-task-btn').addEventListener('click', function () {
     }
 });
 
+// The CSRF token from the <meta> tag in base.html.twig.
+// toggle_task.php and delete_task.php refuse a POST without it.
+function csrfToken() {
+    return document.querySelector('meta[name="csrf-token"]').content;
+}
+
 // Tick or untick a task
 // item is the <li> of the task, its id is in data-id
 function toggleTask(item) {
@@ -26,6 +32,7 @@ function toggleTask(item) {
     // Same data a normal form would send
     var data = new FormData();
     data.append('task_id', item.dataset.id);
+    data.append('csrf_token', csrfToken());
     if (checkbox.checked) {
         data.append('is_done', '1');
     }
@@ -57,6 +64,7 @@ function deleteTask(item) {
 
     var data = new FormData();
     data.append('id', item.dataset.id);
+    data.append('csrf_token', csrfToken());
 
     fetch('delete_task.php', { method: 'POST', body: data })
         .then(function (response) { return response.text(); })

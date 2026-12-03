@@ -8,12 +8,16 @@ declare(strict_types=1);
 session_start();
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/csrf.php';
 
 // Reject anything that isn't a POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: login.php');
     exit;
 }
+
+// The form must come from our own login page
+csrf_check();
 
 $name     = trim($_POST['name'] ?? '');
 $password = $_POST['password'] ?? '';

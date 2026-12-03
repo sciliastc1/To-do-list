@@ -7,6 +7,7 @@ declare(strict_types=1);
 session_start();
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/csrf.php';
 
 // Only handle POST requests
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -19,6 +20,9 @@ if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');
     exit;
 }
+
+// The form must come from our own page
+csrf_check();
 
 // user_id always comes from the session — never from the form
 $user_id = (int) $_SESSION['user_id'];

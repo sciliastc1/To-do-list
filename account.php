@@ -20,6 +20,9 @@ $message = null; // ['type' => 'success'|'error', 'text' => string]
 
 // Handle password change
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // The form must come from our own page (csrf.php is loaded by twig.php)
+    csrf_check();
+
     $current_password = $_POST['current_password'] ?? '';
     $new_password     = $_POST['new_password']     ?? '';
     $confirm_password = $_POST['confirm_password'] ?? '';

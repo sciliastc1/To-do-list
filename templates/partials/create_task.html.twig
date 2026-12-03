@@ -8,6 +8,7 @@
     {% endif %}
 
     <form action="save_task.php" method="POST" class="app-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <label for="title">Task Title:</label>
         <input type="text" id="title" name="title" required>
 

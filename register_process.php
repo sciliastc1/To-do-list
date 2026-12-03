@@ -7,12 +7,16 @@ declare(strict_types=1);
 session_start();
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/csrf.php';
 
 // Reject anything that isn't a POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: create_accout.php');
     exit;
 }
+
+// The form must come from our own create account page
+csrf_check();
 
 $name             = trim($_POST['name']             ?? '');
 $email            = trim($_POST['email']            ?? '');

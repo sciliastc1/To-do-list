@@ -8,6 +8,7 @@ session_start();
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/task_worker.php';
+require_once __DIR__ . '/csrf.php';
 
 // Only handle POST requests, so a link or image can't delete a task
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -20,6 +21,9 @@ if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');
     exit;
 }
+
+// The request must come from our own page (tasks.js sends the token)
+csrf_check();
 
 $user_id = (int) $_SESSION['user_id'];
 $task_id = (int) ($_POST['id'] ?? 0);
