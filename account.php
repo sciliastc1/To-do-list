@@ -36,6 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $message = ['type' => 'error', 'text' => 'All password fields are required.'];
     } elseif (!password_verify($current_password, (string) $password_hash)) {
         $message = ['type' => 'error', 'text' => 'Current password is incorrect.'];
+    } elseif (mb_strlen($new_password) < 8) {
+        // Same rule as when creating an account
+        $message = ['type' => 'error', 'text' => 'New password must be at least 8 characters.'];
     } elseif ($new_password !== $confirm_password) {
         $message = ['type' => 'error', 'text' => 'New passwords do not match.'];
     } else {

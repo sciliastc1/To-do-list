@@ -25,6 +25,27 @@ if ($name === '' || $email === '' || $password === '') {
     exit;
 }
 
+// Name must fit in the users.name column (VARCHAR(100))
+if (mb_strlen($name) > 100) {
+    $_SESSION['register_old'] = ['name' => '', 'email' => $email];
+    header('Location: create_accout.php?error=name');
+    exit;
+}
+
+// Email must look like a real email address and fit in VARCHAR(255)
+if (filter_var($email, FILTER_VALIDATE_EMAIL) === false || strlen($email) > 255) {
+    $_SESSION['register_old'] = ['name' => $name, 'email' => ''];
+    header('Location: create_accout.php?error=email');
+    exit;
+}
+
+// Password must be at least 8 characters
+if (mb_strlen($password) < 8) {
+    $_SESSION['register_old'] = ['name' => $name, 'email' => $email];
+    header('Location: create_accout.php?error=password');
+    exit;
+}
+
 // Captcha check: compare what was typed with the text saved by captcha.php.
 // The saved answer is removed straight away, so every try needs a new picture.
 $captcha_answer = $_SESSION['captcha'] ?? '';

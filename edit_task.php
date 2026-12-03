@@ -53,7 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $date = DateTimeImmutable::createFromFormat('Y-m-d', $due_date);
     $valid_date = $date && $date->format('Y-m-d') === $due_date;
 
-    if ($title !== '' && $valid_date) {
+    // Title must also fit in the VARCHAR(255) column
+    if ($title !== '' && mb_strlen($title) <= 255 && $valid_date) {
         editTask($task_id, $user_id, $title, $description, $due_date, $priority, $status);
         $conn->close();
         header('Location: index.php');

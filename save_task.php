@@ -40,8 +40,8 @@ $status = in_array($_POST['status'] ?? '', $allowed_statuses, true)
     ? $_POST['status']
     : 'not_started';
 
-// Validate required fields
-if ($title === '' || $due_date === '') {
+// Validate required fields (title must also fit in VARCHAR(255))
+if ($title === '' || mb_strlen($title) > 255 || $due_date === '') {
     header('Location: index.php?action=add&error=missing');
     exit;
 }
